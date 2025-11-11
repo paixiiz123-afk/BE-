@@ -1,0 +1,59 @@
+@model DH171095.Models.ViewModal.ProductSearchVM
+@using PagedList.Mvc
+<head>
+    <style type="text/css">
+        img {
+            max-height: 150px;
+        }
+    </style>
+    <link rel="stylesheet" href="~/Content/PagedList.css" />
+    <link rel="stylesheet" href="~/Content/bootstrap.css" />
+</head>
+
+@if (Model.Products != null && Model.Products.Any())
+{
+    <h2 class="bg-success container-fluid">Danh sách sản phẩm</h2>
+
+    <table class="table bg-info col-md-6 container-fluid">
+        <thead>
+            <tr>
+                <th class="bg-success col-md-2">Hình ảnh</th>
+                <th class="bg-success col-md-3">Tên sản phẩm</th>
+                <th class="bg-success col-md-1">Đơn giá</th>
+                <th class="bg-success col-md-2">Danh mục</th>
+                <th class="bg-success col-md-4"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Products)
+            {
+                <tr>
+                    <td><img src="@Html.DisplayFor(modelItem => item.ProductImage)" /></td>
+                    <td>@Html.DisplayFor(modelItem => item.ProductName)</td>
+                    @*<td>@Html.DisplayFor(modelItem => item.ProductDescription)</td>*@
+                    <td>@Html.DisplayFor(modelItem => item.ProductPrice)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Category.CategoryName)</td>
+                    <td>
+                        @Html.ActionLink("Chỉnh sửa", "Edit", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" })
+                        @Html.ActionLink("Chi tiết", "Details", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" })
+                        @Html.ActionLink("Xóa", "Delete", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <div class="pagination-container">
+        @Html.PagedListPager(Model.Products, page => Url.Action("Index", new { page, searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, 
+       maxPrice = Model.MaxPrice, sortOrder = Model.SortOrder}))
+    </div>
+}else
+{
+    <p>Không tìm thấy sản phẩm nào phù hợp</p>
+}
+<div class="form-group">
+    <div class="col-md-offset-8 col-md-4">
+        @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary" })
+    </div>
+</div>
+
+
